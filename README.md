@@ -1,19 +1,16 @@
 # Ahmet Furkan Asiler
 
-Computer Engineering @ Ankara University. Ankara.
-
-I work on AI and low-level system design. Most of what I do sits where the two meet: models small enough for microcontroller-class targets — kilobytes of RAM, no OS, no `malloc`, so 1-bit weights, bit-packed frames and every buffer placed ahead of time — and the allocators and memory layout that make them fit. Down there the model and the memory are the same problem. I also train at ordinary scale, where none of that is a constraint.
+Computer Engineering @ Ankara University. I work on AI and low-level systems: models small enough for microcontrollers, and the memory layout that makes them fit.
 
 **Projects**
 
-- [afalloc](https://github.com/afasiler/afalloc) — a memory allocator written from scratch in C on top of `mmap`. The current one is a chunked pool allocator with two pools, one persistent and one scratch that is rewound wholesale instead of freed block by block. Segregated size-class free lists make allocation and free O(1); chunks are mapped lazily and chained as a pool fills; a spinlock makes it thread-safe and `afa_prefault` takes the first-touch page faults out of the hot path. It is tested with a randomized stress test under ASan/UBSan, ThreadSanitizer and CI on gcc and clang, and benchmarked against glibc `malloc`, including where it loses (the README lists its limits). The two earlier designs, a first-fit allocator with coalescing and a boundary-tag arena with O(1) backward coalescing, are kept in the repo for comparison.
+- [afalloc](https://github.com/afasiler/afalloc): memory allocators in C, from scratch. Its pool allocator for MCUs takes 36 cycles per alloc on an STM32F411 (newlib-nano `malloc`: 86-90) with no per-block header. It also has a hardened general-purpose allocator for macOS/Linux.
+- **tank-cascade** (private): tank detection in video on an STM32F411 (128 KB RAM, 96 MHz). A small RL agent picks the image blocks worth checking and a 5k-parameter classifier checks them. It ran on the board at 15-19 fps and is now being rebuilt.
+- **Thermal human detection** (private): runs on a Luckfox Pico (RV1103). It does V4L2 capture with its own arena allocator and runs RKNN NPU inference, using a MobileNetV2 + center-point model trained and quantized on the host.
+- **Water from satellite** (private, internship, TÜBİTAK 1007): reservoir area, level and volume from Sentinel-2 with a U-Net, plus chlorophyll-a and turbidity models, served live behind a web platform.
+- **Crop mapping** (private): SAM segments the fields and a model classifies six crops from Sentinel-2. Comes with a live demo.
+- **Call-center analytics** (private, internship): diarization and Whisper feed one BERTurk backbone with heads for customer emotion, purchase decision and agent fraud.
 
-- **minecraft-hypixel-trading-model** (private) — a reinforcement learning trader for a virtual commodity market. Most of the work is in the environment rather than the algorithm: relative spread, order imbalance and log returns as features, the game's 124-hour political cycle encoded cyclically, the 1.25% sales tax priced into every exit, and reward divided by rolling volatility so a lucky trade in a calm market doesn't outrank a good one in a violent market. The data comes from a collector that has been recording every tracked item minute by minute for months.
-
-**Recent work** (internship projects, so the code is private)
-
-- Satellite monitoring of reservoirs in Türkiye: estimating surface area, water level and volume from Sentinel-2 with a U-Net, calibrated and checked against official records, plus chlorophyll-a and turbidity models validated with scene- and region-grouped splits so the scores aren't inflated by spatial leakage.
-- Turkish call-center analytics: speaker diarization and Whisper feeding a shared BERTurk backbone with separate heads for customer emotion, purchase decision and agent fraud.
-- OCR for tire sidewall labels: text detection and recognition that turns photos into structured fields.
+Smaller: tire-sidewall OCR, [radar-system](https://github.com/afasiler/radar-system) (real-time flight tracker), a Hypixel SkyBlock market data pipeline with an RL trader.
 
 **Stack:** C, Python, Java, SQL, PyTorch
