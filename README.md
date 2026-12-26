@@ -2,10 +2,11 @@
 
 Computer Engineering @ Ankara University. I work on AI and low-level systems: models small enough for microcontrollers, and the memory layout that makes them fit.
 
-**Internship work** (private)
+**Internship work** (private, each built single-handedly)
 
 - **Water from satellite** (TÜBİTAK 1007): reservoir area, level, volume and water quality from Sentinel-2, with a React frontend and .NET backend. **Result:** MAPE 9.67% and R² 0.855 on 7 reservoirs in Turkey.
 - **Call-center analytics**: turns call recordings into customer emotion, purchase decision and agent fraud signals with Whisper and BERTurk. **Result:** moving to a better speech model cut word error rate from 14.7% to 11.1%.
+- **Tire-sidewall OCR**: an end-to-end pipeline that reads brand, size, DOT code and more from tire photos (CRAFT + PaddleOCR), GPU-accelerated with TensorRT and ONNX.
 
 **Projects**
 
@@ -19,7 +20,6 @@ Computer Engineering @ Ankara University. I work on AI and low-level systems: mo
 - **Thermal human detection, on-device**: the C side of the detector above, with V4L2 camera capture, its own arena allocator and RKNN NPU inference.
 - **Flight controller**: my own flight controller in bare-metal C on an STM32F411, with a MuJoCo quadcopter simulation for hardware-in-the-loop and RL experiments.
 - **Crop mapping**: tells which of six crops grows in each field from Sentinel-2 images, with a live demo. **Result:** 90.7% accuracy on clean labels in regions the model never saw (87.5% on all labels).
-- **Tire-sidewall OCR**: reads brand, size and DOT code from tire photos (CRAFT + PaddleOCR). **Result:** 18% better accuracy from CLAHE preprocessing, at almost no speed cost.
 - **Thermal gun and human detection**: fine-tuning ETH-PBL's TinyissimoYOLO, a tiny object detector for microcontrollers, on thermal images.
 
 **Stack:** C, Python, Java, SQL, PyTorch
